@@ -1,0 +1,41 @@
+// src/api/auth.api.ts
+
+import axiosInstance from "./axios";
+
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  age: number;
+}
+
+export const loginUser = async (payload: LoginPayload) => {
+  const response = await axiosInstance.post(
+    "/auth/login",
+    payload
+  );
+
+  return response.data;
+};
+
+export const registerUser = async (payload: RegisterPayload) => {
+  const response = await axiosInstance.post(
+    "/auth/register",
+    payload
+  );
+
+  return response.data;
+};
+
+export const getProfile = async () => {
+  const response = await axiosInstance.get(
+    "/auth/profile"
+  );
+
+  return response.data;
+};
