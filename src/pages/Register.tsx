@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { registerUser } from '../api/auth.api';
 import toast from "react-hot-toast";
+import { useNavigate } from 'react-router-dom';
 
 interface RegisterProps {
   loading: boolean;
@@ -9,6 +11,8 @@ interface RegisterProps {
 
 const Register: React.FC<RegisterProps> = ({ loading, setLoading }) => {
     const [form, setForm] = useState({ name: '', email: '', password: '' })
+    const navigate = useNavigate();
+
 
     const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -21,6 +25,8 @@ const Register: React.FC<RegisterProps> = ({ loading, setLoading }) => {
                 age: 18
             });
             toast.success("Register successful");
+            // Redirect to login page or home page
+            navigate('/login');
 
             localStorage.setItem("token", data.token);
             console.log("Register success");
@@ -48,9 +54,9 @@ const Register: React.FC<RegisterProps> = ({ loading, setLoading }) => {
                     <div className="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-indigo-500/10 blur-2xl animate-blob animation-delay-2000" />
 
                     <h2 className="text-4xl font-semibold text-neutral-50 mb-2">Join the community</h2>
-                    <p className="text-neutral-300 max-w-sm">Create your account to get personalized AI resume insights, tailored recommendations and exclusive features.</p>
+                    <p className="text-neutral-300 text-left max-w-sm">Create your account to get personalized AI resume insights, tailored recommendations and exclusive features.</p>
 
-                    <ul className="mt-6 space-y-3 text-sm text-neutral-300">
+                    <ul className="mt-6 space-y-3 text-left text-sm text-neutral-300">
                         <li>• Premium, secure storage</li>
                         <li>• Fast AI feedback</li>
                         <li>• Beautiful analytics dashboard</li>
@@ -114,7 +120,7 @@ const Register: React.FC<RegisterProps> = ({ loading, setLoading }) => {
                             {loading ? 'Creating Account...' : 'Create Account'}
                         </button>
 
-                        <div className="text-center text-sm text-neutral-400">Already have an account? <a className="text-amber-300 font-medium" href="#">Sign in</a></div>
+                        <div className="text-center text-sm text-neutral-400">Already have an account? <Link to="/login" className="text-amber-300 font-medium">Sign in</Link></div>
                     </form>
 
                     <div className="mt-6 text-xs text-neutral-500">By creating an account you agree to our terms and privacy policy.</div>

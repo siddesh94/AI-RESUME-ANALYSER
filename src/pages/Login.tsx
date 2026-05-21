@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { loginUser } from '../api/auth.api';
 import toast from "react-hot-toast";
+import { useAppStore } from '../store/appstore';
 
 interface LoginProps {
   loading: boolean;
@@ -9,6 +11,7 @@ interface LoginProps {
 
 const Login: React.FC<LoginProps> = ({ loading, setLoading }) => {
     const [form, setForm] = useState({ email: '', password: '' })
+    const login = useAppStore((state) => state.login);
 
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -22,7 +25,7 @@ const Login: React.FC<LoginProps> = ({ loading, setLoading }) => {
 
             localStorage.setItem("token", data.token);
             console.log("Login success");
-            
+            login({ id: data.id, email: data.email, name: data.name }, data.token);
             // Reset form
             setForm({ email: '', password: '' });
         } catch (err: any) {
@@ -103,7 +106,7 @@ const Login: React.FC<LoginProps> = ({ loading, setLoading }) => {
                             {loading ? 'Signing in...' : 'Sign in'}
                         </button>
 
-                        <div className="text-center text-sm text-neutral-400">Don't have an account? <a className="text-amber-300 font-medium" href="#">Create one</a></div>
+                        <div className="text-center text-sm text-neutral-400">Don't have an account? <Link to="/register" className="text-amber-300 font-medium">Create one</Link></div>
                     </form>
 
                     <div className="mt-6 text-xs text-neutral-500">By signing in, you agree to our terms and privacy policy.</div>

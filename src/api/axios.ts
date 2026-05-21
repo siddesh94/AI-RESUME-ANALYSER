@@ -9,7 +9,6 @@ const axiosInstance = axios.create({
   },
 });
 
-// Request interceptor
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -20,22 +19,18 @@ axiosInstance.interceptors.request.use(
     return config;
   },
   (error) => {
-    debugger;
     return Promise.reject(error);
   }
 );
 
-// Response interceptor
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    debugger;
     if (error.response?.status === 401) {
       localStorage.removeItem("token");
 
       window.location.href = "/login";
     }
-    debugger;
 
     return Promise.reject(error);
   }

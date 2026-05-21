@@ -1,7 +1,14 @@
 import { create } from 'zustand';
 
-export const useAuthStore = create((set) => ({
-  user: JSON.parse(localStorage.getItem('user')) || null,
+type AppState = {
+  user: any | null;
+  token: string | null;
+  login: (userData: any, token: string) => void;
+  logout: () => void;
+};
+
+export const useAppStore = create<AppState>((set) => ({
+  user: JSON.parse(localStorage.getItem('user') || 'null') || null,
   token: localStorage.getItem('token') || null,
   
   login: (userData, token) => {
